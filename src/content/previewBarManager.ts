@@ -129,6 +129,7 @@ export function updatePreviewBar(): void {
                 showLarger: segment.actionType === ActionType.Poi,
                 source: segment.source,
                 selectedSegment: selectedSegment && segment.UUID === selectedSegment,
+                confidence: segment.confidence,
             });
         });
     }

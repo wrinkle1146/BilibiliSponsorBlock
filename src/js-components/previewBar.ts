@@ -1,3 +1,4 @@
+import { tLocalAi } from "../ai/i18n";
 import Config from "../config";
 import { ChapterVote } from "../render/ChapterVote";
 import { SponsorHideType, SponsorSourceType, SponsorTime } from "../types";
@@ -69,7 +70,18 @@ class PreviewBar {
     private setTooltipTitle(segment: PreviewBarSegment, tooltip: HTMLElement): void {
         if (segment) {
             const name = shortCategoryName(segment.category);
-            tooltip.textContent = segment.unsubmitted ? chrome.i18n.getMessage("unsubmitted") + " " + name : name;
+            if (segment.source === SponsorSourceType.LocalAI) {
+                if (typeof segment.confidence === "number" && Number.isFinite(segment.confidence)) {
+                    tooltip.textContent = tLocalAi("previewBarTooltipConfidence", [
+                        name,
+                        String(Math.round(segment.confidence * 100)),
+                    ]);
+                } else {
+                    tooltip.textContent = tLocalAi("previewBarTooltip", name);
+                }
+            } else {
+                tooltip.textContent = segment.unsubmitted ? chrome.i18n.getMessage("unsubmitted") + " " + name : name;
+            }
             tooltip.style.removeProperty("display");
         } else tooltip.style.display = "none";
     }

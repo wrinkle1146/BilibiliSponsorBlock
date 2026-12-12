@@ -37,6 +37,7 @@ import { applyFadeOut, clamp01 } from "./utils/soundFade";
 import { setupRuleRollout } from "./options/rules/rollout";
 import { refreshNoticeAppearance, setupNoticeAppearance } from "./options/noticeAppearance";
 import { mountRulesPage } from "./options/rules/RulesPage";
+import { mountLocalAiSettings } from "./options/localAi/LocalAiSettings";
 
 let embed = false;
 
@@ -378,6 +379,9 @@ async function init() {
                 break;
             case "react-DynamicSponsorRegexManagerComponent":
                 dynamicSponsorRegexManagers.push(new DynamicSponsorRegexManager(optionsElements[i]));
+                break;
+            case "react-LocalAiSettingsComponent":
+                mountLocalAiSettings(optionsElements[i]);
                 break;
             case "cache-stats": {
                 setupCacheManagement(optionsElements[i] as HTMLElement);

@@ -1183,6 +1183,9 @@ export function shouldAutoSkip(segment: SponsorTime): boolean {
     if (segment.source === SponsorSourceType.Danmaku) {
         return Config.config.enableAutoSkipDanmakuSkip;
     }
+    if (segment.source === SponsorSourceType.LocalAI) {
+        return Config.config.localAiEnabled && Config.config.localAiSkipOption === CategorySkipOption.AutoSkip;
+    }
     if (
         Config.config.manualSkipOnFullVideo &&
         contentState.sponsorTimes?.some((s) => s.category === segment.category && s.actionType === ActionType.Full)
@@ -1208,6 +1211,13 @@ export function shouldAutoSkip(segment: SponsorTime): boolean {
 }
 
 export function shouldSkip(segment: SponsorTime): boolean {
+    if (segment.source === SponsorSourceType.LocalAI) {
+        return (
+            Config.config.localAiEnabled &&
+            Config.config.localAiSkipOption !== CategorySkipOption.Disabled &&
+            Config.config.localAiSkipOption !== CategorySkipOption.ShowOverlay
+        );
+    }
     return (
         (segment.actionType !== ActionType.Full &&
             segment.source !== SponsorSourceType.YouTube &&

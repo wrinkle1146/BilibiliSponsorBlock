@@ -7,6 +7,8 @@ import {
 } from "./requests/type/BilibiliRequestType";
 import { AID, BVID, CID } from "./types";
 declare global {
+    const __BSB_LOCAL_AI_SUPPORTED__: boolean;
+
     interface SponsorBlockLifecycleLogEntry {
         time: string;
         stage: string;

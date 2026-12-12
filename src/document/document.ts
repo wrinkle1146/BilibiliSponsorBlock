@@ -7,6 +7,7 @@ import { getCidFromBvIdPage, getCidMap } from "./cidListMap";
 import { getFrameRate } from "./frameRateUtils";
 import { isPageMountReady, readPageMountState } from "./pageMount";
 import { observeDynamicAuthors } from "./dynamicAuthors";
+import { getCapturedSubtitles, installSubtitleCapture, readLocalWbiImgUrls } from "./subtitleCapture";
 
 type PlayerManifest = { aid: AID | null; cid: CID | null; bvid: BVID | null; p: number };
 
@@ -97,6 +98,11 @@ async function windowMessageListener(message: MessageEvent) {
             sendMessageToContent(data, readCidReplacementPage(data.payload as string));
         } else if (data.type === "getVideoInfoOnplayer") {
             sendMessageToContent(data, await getPlayerManifest());
+        } else if (data.type === "getCapturedSubtitles") {
+            const payload = (data.payload as { bvid?: string; cid?: string } | undefined) ?? {};
+            sendMessageToContent(data, getCapturedSubtitles(payload.bvid, payload.cid));
+        } else if (data.type === "getWbiImgUrls") {
+            sendMessageToContent(data, readLocalWbiImgUrls());
         }
     }
 }
@@ -151,6 +157,7 @@ function detectPageMountAndNotify(): void {
 }
 
 function init(): void {
+    installSubtitleCapture();
     window.addEventListener("message", windowMessageListener);
     detectPageMountAndNotify();
 }

@@ -1,6 +1,6 @@
 import { getRuleRuntime, isRuleEngineEnabled } from "./skipRules/bridge";
 import Config from "../config";
-import { ActionType, SponsorHideType, SponsorTime } from "../types";
+import { ActionType, CategorySkipOption, SponsorHideType, SponsorTime } from "../types";
 import { getVideo } from "../utils/video";
 import { logDebug } from "../utils/logger";
 import { getContentApp } from "./app";
@@ -161,6 +161,9 @@ export function shouldUseSpeedUp(segment: SponsorTime, ignoreManualCancel = fals
     if (segment.actionType !== ActionType.Skip) return false;
     if (segment.source === 3) { // SponsorSourceType.Danmaku
         if (!Config.config.enableAutoSkipDanmakuSkip) return false;
+    }
+    if (segment.source === 4) { // SponsorSourceType.LocalAI
+        if (!Config.config.localAiEnabled || Config.config.localAiSkipOption !== CategorySkipOption.AutoSkip) return false;
     }
     // If user manually cancelled this UUID, don't speed up again while still inside segment
     // （ignoreManualCancel 供“段内 seek 恢复倍速”路径使用：先确认可倍速再清除标记）

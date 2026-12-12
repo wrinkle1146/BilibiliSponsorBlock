@@ -1,3 +1,4 @@
+import type { LocalAiVideoState } from "../../ai/types";
 import type { PlayerUIReadySnapshot } from "../playerUi";
 import type { NoticeClock } from "../../notices/NoticeClock";
 import type { RuleCard } from "../skipRules/types";
@@ -45,6 +46,7 @@ export interface ContentAppState {
     pageLoaded: boolean;
     pageType: PageType;
     pageUrl: string;
+    localAiState: LocalAiVideoState;
 }
 
 export interface ContentUIRegistryState {
@@ -204,4 +206,5 @@ export interface ContentCommandMap {
     "port/voteVideo": ContentCommandDefinition<{ UUID: string; vote: number }, void>;
     "port/updateSegments": ContentCommandDefinition<{ UUID: string }, FetchResponse>;
     "config/applyCategoryColors": ContentCommandDefinition<void, void>;
+    "localAi/redetect": ContentCommandDefinition<void, void>;
 }

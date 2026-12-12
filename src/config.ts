@@ -30,6 +30,15 @@ import {
 } from "./utils/sponsorRegex";
 import type { SponsorRegexRemoteConfig } from "./config/sponsorRegexOTA";
 import * as shippedSponsorRegexConfig from "../ota/sponsorRegex.json";
+import {
+    DEFAULT_LOCAL_AI_REPO,
+    LEGACY_LOCAL_AI_REPOS,
+    LocalAiDevicePreference,
+    LocalAiModelHost,
+    LocalAiSensitivity,
+    LocalAiTriggerMode,
+    ModelVariant,
+} from "./ai/types";
 
 export interface Permission {
     canSubmit: boolean;
@@ -64,6 +73,17 @@ interface SBConfig {
     enableMenuDanmakuSkip: boolean;
     danmakuOffsetMatchingRegexPattern: string;
     checkTimeDanmakuSkip: boolean;
+
+    // local AI subtitle sponsor detection
+    localAiEnabled: boolean;
+    localAiTriggerMode: LocalAiTriggerMode;
+    localAiSkipOption: CategorySkipOption;
+    localAiSensitivity: LocalAiSensitivity;
+    localAiDevicePreference: LocalAiDevicePreference;
+    localAiPreferredVariant: ModelVariant | "auto";
+    localAiModelHost: LocalAiModelHost;
+    localAiCustomMirrorUrl: string;
+    localAiModelRepo: string;
     muteSegments: boolean;
     fullVideoSegments: boolean;
     fullVideoLabelsOnThumbnailsMode: number;
@@ -259,6 +279,11 @@ class ConfigClass extends ProtoConfig<SBConfig, SBStorage> {
 function migrateOldSyncFormats(config: SBConfig, initialSyncKeys: ReadonlySet<string>) {
     migrateSkipRulesRollout(config, initialSyncKeys);
     migrateCategorySelections(config, CompileConfig.categoryList as Category[]);
+
+    // 旧的模型仓库名迁移到当前正式仓库（这些值只可能来自历史默认值，没有 UI 入口）
+    if (LEGACY_LOCAL_AI_REPOS.includes(config.localAiModelRepo)) {
+        config.localAiModelRepo = DEFAULT_LOCAL_AI_REPO;
+    }
     // Unbind key if it matches a previous one set by the user (should be ordered oldest to newest)
     const keybinds = ["skipKeybind", "startSponsorKeybind", "submitKeybind"];
     for (let i = keybinds.length - 1; i >= 0; i--) {
@@ -428,6 +453,17 @@ const syncDefaults = {
     enableMenuDanmakuSkip: false,
     danmakuOffsetMatchingRegexPattern: "(?:^|(右|右滑|按|右下|右向|右方向|→|⇒|⇢|⇨|⮕|🡆|🠺|🠾|🢒|👉))(\\d+)(下|次)?",
     checkTimeDanmakuSkip: true,
+
+    // local AI subtitle sponsor detection
+    localAiEnabled: false,
+    localAiTriggerMode: "fallback" as LocalAiTriggerMode,
+    localAiSkipOption: CategorySkipOption.ManualSkip,
+    localAiSensitivity: "balanced" as LocalAiSensitivity,
+    localAiDevicePreference: "auto" as LocalAiDevicePreference,
+    localAiPreferredVariant: "auto" as ModelVariant | "auto",
+    localAiModelHost: "auto" as LocalAiModelHost,
+    localAiCustomMirrorUrl: "",
+    localAiModelRepo: DEFAULT_LOCAL_AI_REPO,
 
     muteSegments: true,
     fullVideoSegments: true,

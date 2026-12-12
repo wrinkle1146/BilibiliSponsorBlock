@@ -29,6 +29,7 @@ import {
     resetSponsorSkipped,
 } from "./content/skipScheduler";
 import { registerSpeedUpManager, resetSpeedUpState } from "./content/speedUpManager";
+import { registerLocalAiManager, resetLocalAiState } from "./content/localAiManager";
 import { setupMessageListener } from "./content/messageHandler";
 import { addHotkeyListener } from "./content/hotkeyHandler";
 import { registerVideoListeners } from "./content/videoListeners";
@@ -122,6 +123,7 @@ function init(): void {
     });
     registerSkipScheduler();
     registerSpeedUpManager();
+    registerLocalAiManager();
     app.commands.register("config/applyCategoryColors", () => setCategoryColorCSSVariables());
 
     setCategoryColorCSSVariables();
@@ -157,6 +159,7 @@ function resetValues() {
     resetSchedulerState();
     resetSpeedUpState();
     resetSubmissionState();
+    resetLocalAiState();
 
     contentState.previewedSegment = false;
     contentState.sponsorTimes = [];

@@ -10,6 +10,7 @@ export interface TimelineSegment {
     showLarger: boolean;
     source: SponsorSourceType;
     selectedSegment?: boolean;
+    confidence?: number;
 }
 
 export function clipTimelineSegments(segments: TimelineSegment[], duration: number): TimelineSegment[] {
@@ -60,6 +61,7 @@ export class SegmentOverlayRenderer {
             const bar = layer.ownerDocument.createElement("li");
             bar.className = "previewbar";
             bar.classList.toggle("selectedSegment", !!segment.selectedSegment);
+            bar.classList.toggle("sbAiSegment", segment.source === SponsorSourceType.LocalAI);
             bar.textContent = segment.showLarger ? "\u00a0\u00a0" : "\u00a0";
             const category = (segment.unsubmitted ? "preview-" : "") + segment.category;
             const style = Config.config.barTypes[category];
