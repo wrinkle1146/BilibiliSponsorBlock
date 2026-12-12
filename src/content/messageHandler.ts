@@ -262,6 +262,7 @@ function contentConfigUpdateListener(changes: StorageChangesObject) {
             case "localAiEnabled":
             case "localAiTriggerMode":
             case "localAiSensitivity":
+            case "localAiWindowOverlap":
             case "localAiDevicePreference":
             case "localAiPreferredVariant":
                 void app.commands.execute("segments/lookup", {});
